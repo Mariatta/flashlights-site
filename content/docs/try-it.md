@@ -29,13 +29,14 @@ make manage set_site_domain localhost:8000
 make seed
 ```
 
-`make seed` runs `seed_dev_data`: an active edition and a past in-person one, volunteers on teams, speakers at every stage of their checklist, proposals in each state, sponsors and affiliations. It prints the logins when it finishes. The accounts it lists (organisers, volunteers, one speaker and one sponsor contact, an account a sponsor may have but does not need) use the password `password123`; the other speakers sign in with a code, which arrives in the local mail viewer at <http://localhost:1080/>.
+`make seed` runs `seed_dev_data`: an active edition and a past in-person one, volunteers on teams, speakers at every stage of their checklist, proposals in each state, sponsors and affiliations. It prints the logins when it finishes. The accounts it lists (organisers, volunteers, one speaker and one sponsor contact) use the password `password123`; the other speakers sign in with a code, which arrives in the local mail viewer at <http://localhost:1080/>.
 
 Sign in as an organiser and open **Organize**. Then sign in as a speaker and see the same event from their side.
 
 ## What to look at
 
 - **Organize, Speakers**: the proposal queue, the invitations, each speaker's checklist.
+- **Organize, Proposal questions**: the questions an edition adds to the proposal form, and who reads each answer.
 - **Organize, Schedule**: the editor, and the program widget it feeds.
 - **Organize, Teams**: who may do what, and where that comes from.
 - **Sponsorship** and **Stats**: on by default, each off with one variable.

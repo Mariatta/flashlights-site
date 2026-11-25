@@ -17,7 +17,7 @@ Each release publishes `ghcr.io/mariatta/flashlights:X.Y.Z`, a slim image for `a
 | Service | Any provider | Notes |
 |---|---|---|
 | Postgres | yes, 15 or newer | the database |
-| Redis | yes | the queue the worker reads |
+| Redis | yes, 6 or newer | the queue the worker reads |
 | An S3-compatible bucket | yes | uploads (headshots, logos); speaker files need a second, private bucket at the same provider; Cloudflare R2, Backblaze B2, DigitalOcean Spaces, MinIO and AWS all work |
 | SMTP | yes | every email the portal sends |
 
@@ -25,7 +25,7 @@ Each release publishes `ghcr.io/mariatta/flashlights:X.Y.Z`, a slim image for `a
 
 Three processes from one image: `web` serves the site, `worker` sends the emails and processes the uploads, and `release` runs the migrations before a new version takes traffic. Optional processes split the media work and the scheduled reminders out of the worker.
 
-In production the boot fails at once, naming every missing variable, so a misconfigured instance never half-starts. The [environment reference](https://docs.flashlights.app/latest/developer/environment/) lists every variable with its default.
+In production the boot fails at once, naming every missing variable, so a misconfigured instance never half-starts. The instance trusts one proxy in front of it, which is right for Cabotage, Heroku and Azure Container Apps; when a CDN or load balancer of your own sits in front, `TRUSTED_PROXY_COUNT` says how many there are. The [environment reference](https://docs.flashlights.app/latest/developer/environment/) lists every variable with its default.
 
 ## Hosts
 
