@@ -1,0 +1,23 @@
+# Netlify builds a Deploy Preview for each pull request. Production stays on
+# GitHub Pages (.github/workflows/pages.yml); nothing here publishes to
+# flashlights.app.
+#
+# Netlify's build image ships no Hugo: it installs the version HUGO_VERSION
+# names, and fails with "hugo: command not found" when that is unset. Keep it
+# equal to hugo-version in the Pages workflow, so a preview is built by what
+# production uses.
+
+[build]
+  publish = "public"
+  command = "hugo --minify"
+
+  [build.environment]
+    HUGO_VERSION = "0.165.0"
+
+# A preview is served from its own address, so its links and assets must
+# point there and not at flashlights.app.
+[context.deploy-preview]
+  command = "hugo --minify --baseURL $DEPLOY_PRIME_URL/"
+
+[context.branch-deploy]
+  command = "hugo --minify --baseURL $DEPLOY_PRIME_URL/"

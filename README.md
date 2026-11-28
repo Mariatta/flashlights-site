@@ -21,6 +21,10 @@ The changelog page mirrors the released sections of the core's `CHANGELOG.md`.
 the Changelog workflow runs it daily and on demand, and commits the page when
 it changed.
 
+Each pull request gets a Netlify Deploy Preview, configured in `netlify.toml`.
+Its `HUGO_VERSION` and the `hugo-version` in `.github/workflows/pages.yml` are
+kept equal, so a preview is built by what production uses.
+
 The theme is the `themes/popular` submodule, pinned to a release tag. Update
 it by checking out a newer tag there and committing the change.
 
