@@ -1,19 +1,18 @@
 +++
 title = "Introducing Flashlights"
-date = 2026-11-25
+date = 2026-12-07
 authors = ["mariatta"]
 description = "A web app for running the people side of a small community event: speakers, their sessions and the schedule."
 image = "images/blog/hello-flashlights/introducing-flashlights.png"
 imageAlt = "Introducing Flashlights: speakers, their sessions and the schedule."
 tags = ["announcement"]
-draft = true
 +++
 
 Flashlights is a web app for running the people side of a small community event: speakers, their sessions and the schedule. It started as the PyLadiesCon portal, and is now being used for the PyCon US Maintainer Summit: the summit's call for proposals opened on Flashlights on November 24.
 
-For years, the summit and PyLadiesCon ran on Google Forms and spreadsheets, and many other community events likely still do. I know because I've run many of them myself. This post explains what Flashlights does, why I built it instead of sticking with forms, who it's for, and how you can use it for your own event.
+For years, the summit and PyLadiesCon ran on Google Forms and spreadsheets, and many other community events likely still do. I know because I've run many of them myself. This post explains what Flashlights does, who it's for, and how you can use it for your own event.
 
-*This post describes Flashlights as of v0.5.1. The [changelog](/changelog/) has what changed since.*
+*This post describes Flashlights as of v0.5.1. Read the [changelog](/changelog/) for up to date information.*
 
 ## What Flashlights does today
 
@@ -31,13 +30,11 @@ For years, the summit and PyLadiesCon ran on Google Forms and spreadsheets, and 
 
 Flashlights works alongside your event website. The PyCon US Maintainer Summit, for example, uses an Astro static site with the [Popular](https://popular.mariatta.ca) theme for its website, and Flashlights for speaker intake.
 
-## Why not just Google Forms?
+## A closer look
 
-A form is good at one thing: collecting answers. A conference needs more than that, and the rest ends up in email threads and more spreadsheets.
+Three parts of Flashlights do most of the work for speakers and organizers.
 
-![A speaker schedule kept in a spreadsheet, with made-up speakers. Cells are cut off, the same speaker appears in several rows with different email addresses and bios, a panel's co-presenters each take their own row, and the Notes column says things like "asked to move (email 3/2)", "swapped with Priya. sent email? (check)" and "speaker is in BRT not PT!! confirm time".](images/blog/hello-flashlights/speaker-schedule-spreadsheet.png)
-
-**A form is not a scheduling app.** Once the schedule is out, speakers ask to move their slot. It happens every year, for good reasons. With a form and a spreadsheet, that request arrives by email. Someone copies it from the email into the spreadsheet, then copies it again into the conference website. Every copy is a chance for a mistake. In Flashlights, the change is made once, and your site reads from it. When the schedule is published, each affected speaker gets one email listing their changes, in their own timezone.
+**Schedule changes are made once.** Once the schedule is out, speakers ask to move their slot. It happens every year, for good reasons. In Flashlights, an organizer makes the change in one place, and your event site reads from it. When the schedule is published, each affected speaker gets one email listing their changes, in their own timezone.
 
 ![An email from Flashlights with the subject The event schedule was updated. It greets the speaker by name, says the organizers just confirmed an update to the event schedule, lists the speaker's two sessions with their day and times in America/New_York, and links to the speaker's schedule page.](images/blog/hello-flashlights/flashlights-schedule-email.png)
 
@@ -47,13 +44,11 @@ Speakers can also subscribe to their own schedule in Apple Calendar, Google Cale
 
 ![The Subscribe in your calendar menu open on the schedule page, with buttons for Apple Calendar or Outlook (desktop), Google Calendar and Outlook.com, and a feed address to paste into any other calendar.](images/blog/hello-flashlights/flashlights-calendar.png)
 
-**Speakers often submit more than one proposal.** With a form, that means filling in the form once per proposal. Every form has to ask for the speaker's details as well as the proposal, so the speaker types their name, email address, bio and photo again for every proposal. Organizers end up with the same person in the spreadsheet several times, sometimes with a different bio or a different email address in each row. In database terms, the data isn't normalized. For the speaker, it means handing over their email address and personal details again and again.
+**A speaker is one person with one profile.** Speakers often submit more than one proposal. In Flashlights, they write their name, bio and photo once, and every proposal they submit links to that profile. If they update their bio, it's updated everywhere. Organizers see one person with all of their proposals, and speakers hand over their email address and personal details only once.
 
-In Flashlights, a speaker is one person with one profile. They write their bio once, and every proposal they submit links to it. If they update their bio, it's updated everywhere.
+**Checklists that fit your event.** Being a speaker is more than showing up on the day. Sometimes organizers want to review their slides ahead of time. Sometimes organizers have promo assets for speakers to share. Each event's organizers have their own needs. And speakers expect things from us too: instructions on how to register, a registration code, their schedule, and details on how to present and what time to show up.
 
-**Being a speaker is more than showing up on the day.** Sometimes organizers want to review the talk ahead of time. Sometimes organizers have promo assets for speakers to share. And speakers expect things from us too: instructions on how to register, a registration code, their schedule, and details on how to present and what time to show up. Behind every event, organizers keep a checklist of all this. Most speakers don't know it exists, because they've never seen it: it lives in yet another spreadsheet that only the organizers can open. So the rest ends up in email threads and people's memories, and things get missed on both sides.
-
-In Flashlights, each speaker has a checklist with two sides: what the speaker has agreed to do, and what the organizers have promised the speaker. Both sides can see it, so both know what to expect.
+In Flashlights, you can define a set of checklists with two sides: what the speaker has agreed to do, and what the organizers have promised the speaker. Both sides can see them, so both know what to expect. And if you don't need checklists, that works too. Flashlights wants to stay flexible and fit your own workflow.
 
 ![A speaker's checklist for one workshop. Under Your to-dos: check the session title and summary, confirm the scheduled slot, share a link to the workshop materials. Under What we're preparing for you: invitation sent and session scheduled, both ticked, then promo materials, schedule confirmation and a day-of reminder, each with a due date and who on the team is on it.](images/blog/hello-flashlights/flashlights-checklist.png)
 
@@ -87,9 +82,15 @@ Flashlights is also under active development, and it's still going through many 
 
 If you want to use it at this stage anyway, you're welcome to bring your own deployment. Here's what you need:
 
-- **What you need:** PostgreSQL, Redis, an S3-compatible storage bucket (such as DigitalOcean Spaces or AWS S3) and an SMTP server for email (any provider, such as Mailgun), plus a server to run them on.
-- **How:** the [docs](https://docs.flashlights.app/latest/) have the detailed steps.
-- **How long:** an afternoon.
+| What | What it's for |
+| --- | --- |
+| A server | Runs Flashlights itself, which ships as a Docker image. Heroku and compatible hosts such as Dokku, Azure Container Apps, Cabotage, or a plain server with Docker Compose all work. |
+| PostgreSQL | The database. |
+| Redis | The queue for background work, such as sending emails and processing uploads. |
+| An S3-compatible storage bucket | Uploaded files, such as headshots and logos. DigitalOcean Spaces and AWS S3 both work. |
+| An SMTP server | Every email Flashlights sends. Any provider works, such as Mailgun. |
+
+The [docs](https://docs.flashlights.app/latest/) have the detailed steps. Plan for an afternoon.
 
 ### Run it yourself
 
@@ -99,7 +100,7 @@ This is a good fit if someone on your team is comfortable deploying and maintain
 
 ### Not ready yet?
 
-If you'd rather wait until Flashlights is more stable, that's understandable too. There are other CFP tools out there, free and paid, and forms and spreadsheets are what the PyCon US Maintainer Summit and PyLadiesCon ran on for years.
+If you'd rather wait until Flashlights is more stable, that's understandable too. There are other CFP tools out there, free and paid, and staying with the process and tools you already use is a fine choice.
 
 ### At a glance
 
@@ -107,7 +108,7 @@ If you'd rather wait until Flashlights is more stable, that's understandable too
 | --- | --- | --- |
 | Run it yourself | Your own hosting | Your own infrastructure and your own data. Runs with Docker or on any Heroku-compatible host. |
 | Use another CFP tool | Free or paid, depending on the tool | Full-featured review and scoring, built for events with many proposals. |
-| Stay with forms and spreadsheets | Nothing in money | What the PyCon US Maintainer Summit and PyLadiesCon ran on for years. Familiar to everyone, but schedule changes and speaker details are copied by hand. |
+| Stay with your current process | Nothing new | The workflow and tools your team already knows. Nothing to learn or move, and Flashlights will still be here if you want it later. |
 
 ## Thank you
 
