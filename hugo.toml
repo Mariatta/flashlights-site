@@ -96,6 +96,15 @@ timeZone = "America/Vancouver"
     icon  = "fa-solid fa-rss"
     url   = "/blog/index.xml"
 
+  # The theme's support box at the end of each blog post.
+  [params.support]
+    badge = "Support Flashlights"
+    text = "Flashlights is free and open source, under the GNU AGPL version 3. If it helps your event, you can sponsor the work on GitHub."
+    [[params.support.ctas]]
+      label = "Sponsor on GitHub"
+      url = "https://github.com/sponsors/Mariatta"
+      variant = "primary"
+
   [params.footer]
     tagline = "Free software for the people who run events, under the GNU AGPL"
     [params.footer.credit]

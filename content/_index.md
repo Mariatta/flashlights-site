@@ -42,7 +42,7 @@ title = "Home"
 [[features]]
   icon = "fa-solid fa-microphone-lines"
   title = "Speaker intake and checklists"
-  body = "A lightweight speaker intake: people propose a session and you say yes or no, or you invite the speakers you have already chosen. Then profiles, sessions and two-sided checklists with reminders, so a speaker always knows what you still need from them. Not a call for proposals system."
+  body = "A lightweight speaker intake with your own questions on the proposal form: people propose a session and you say yes or no, or you invite the speakers you have already chosen. Then profiles, sessions and two-sided checklists with reminders, so a speaker always knows what you still need from them. Not a call for proposals system."
 [[features]]
   icon = "fa-solid fa-calendar-days"
   title = "The schedule"

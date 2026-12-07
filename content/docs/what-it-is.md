@@ -20,13 +20,15 @@ Flashlights does not care which of these you are. One instance serves one commun
 
 ## What it runs
 
-- **Program**: a lightweight speaker intake, invitations, speaker profiles, sessions, checklists on both sides, the schedule, recordings and uploads, and a public program widget and API.
+- **Program**: a lightweight speaker intake with your own questions on the proposal form, invitations, speaker profiles, sessions, checklists on both sides, the schedule with a calendar feed for each speaker, recordings and uploads, and a public program widget and API.
 - **People**: volunteer applications, teams, permissions granted through teams, and one account per person whose handles and pronouns flow into every form.
 - **Sponsors**: tiers, contract requests, donations and stats, kept by the organisers.
 - **The numbers**: an organiser dashboard and stats pages, fed by the portal's own records and by attendee records read from Pretix or a CSV export.
 - **Emails**: the portal's own messages, written once in Markdown and delivered as text and HTML; sign-in and verification codes are plain text.
 
 The [features page](/docs/features/) goes through each area.
+
+![The Your session part of the proposal form: a summary field holding Markdown with bold text, inline code, a bulleted list and a link, and a note under it saying Markdown is supported.](images/docs/flashlights-proposal.png)
 
 ## What it leaves to other tools
 
