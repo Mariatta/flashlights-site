@@ -3,7 +3,7 @@ title = "Introducing Flashlights"
 date = 2026-12-07
 authors = ["mariatta"]
 description = "A web app for running the people side of a small community event: speakers, their sessions and the schedule."
-image = "images/blog/hello-flashlights/introducing-flashlights.png"
+image = "images/blog/introducing-flashlights/introducing-flashlights.png"
 imageAlt = "Introducing Flashlights: speakers, their sessions and the schedule."
 tags = ["announcement"]
 +++
@@ -26,7 +26,7 @@ For years, the summit and PyLadiesCon ran on Google Forms and spreadsheets, and 
 - **Teams and permissions.** Each team gets its permissions from a catalogue, with presets such as Organizers, Program and Proposal reviewers. A speaker liaison sees only the speakers assigned to them.
 - **Edition after edition.** One instance serves your community year after year, with an edition for each event, and next year starts from this year's setup.
 
-![The Your session part of the proposal form: a summary field holding Markdown with bold text, inline code, a bulleted list and a link, and a note under it saying Markdown is supported.](images/blog/hello-flashlights/flashlights-proposal.png)
+![The Your session part of the proposal form: a summary field holding Markdown with bold text, inline code, a bulleted list and a link, and a note under it saying Markdown is supported.](images/blog/introducing-flashlights/flashlights-proposal.png)
 
 Flashlights works alongside your event website. The PyCon US Maintainer Summit, for example, uses an Astro static site with the [Popular](https://popular.mariatta.ca) theme for its website, and Flashlights for speaker intake.
 
@@ -36,13 +36,13 @@ Three parts of Flashlights do most of the work for speakers and organizers.
 
 **Schedule changes are made once.** Once the schedule is out, speakers ask to move their slot. It happens every year, for good reasons. In Flashlights, an organizer makes the change in one place, and your event site reads from it. When the schedule is published, each affected speaker gets one email listing their changes, in their own timezone.
 
-![An email from Flashlights with the subject The event schedule was updated. It greets the speaker by name, says the organizers just confirmed an update to the event schedule, lists the speaker's two sessions with their day and times in America/New_York, and links to the speaker's schedule page.](images/blog/hello-flashlights/flashlights-schedule-email.png)
+![An email from Flashlights with the subject The event schedule was updated. It greets the speaker by name, says the organizers just confirmed an update to the event schedule, lists the speaker's two sessions with their day and times in America/New_York, and links to the speaker's schedule page.](images/blog/introducing-flashlights/flashlights-schedule-email.png)
 
-![A speaker's schedule page in Flashlights: three sessions on Saturday 5 December with times in America/New_York, the speaker's two sessions marked Your session, and an Add to calendar link under each.](images/blog/hello-flashlights/flashlights-schedule.png)
+![A speaker's schedule page in Flashlights: three sessions on Saturday 5 December with times in America/New_York, the speaker's two sessions marked Your session, and an Add to calendar link under each.](images/blog/introducing-flashlights/flashlights-schedule.png)
 
 Speakers can also subscribe to their own schedule in Apple Calendar, Google Calendar or Outlook, and their calendar follows every published change.
 
-![The Subscribe in your calendar menu open on the schedule page, with buttons for Apple Calendar or Outlook (desktop), Google Calendar and Outlook.com, and a feed address to paste into any other calendar.](images/blog/hello-flashlights/flashlights-calendar.png)
+![The Subscribe in your calendar menu open on the schedule page, with buttons for Apple Calendar or Outlook (desktop), Google Calendar and Outlook.com, and a feed address to paste into any other calendar.](images/blog/introducing-flashlights/flashlights-calendar.png)
 
 **A speaker is one person with one profile.** Speakers often submit more than one proposal. In Flashlights, they fill in their name, bio and photo once, and every proposal they submit links to that profile. If they update their bio, it's updated everywhere. Organizers see one person with all of their proposals, and speakers hand over their email address and personal details only once.
 
@@ -50,7 +50,7 @@ Speakers can also subscribe to their own schedule in Apple Calendar, Google Cale
 
 In Flashlights, you can define a set of checklists with two sides: what the speaker has agreed to do, and what the organizers have promised the speaker. Both sides can see them, so both know what to expect. And if you don't need checklists, that works too. Flashlights wants to stay flexible and fit your own workflow.
 
-![A speaker's checklist for one workshop. Under Your to-dos: check the session title and summary, confirm the scheduled slot, share a link to the workshop materials. Under What we're preparing for you: invitation sent and session scheduled, both ticked, then promo materials, schedule confirmation and a day-of reminder, each with a due date and who on the team is on it.](images/blog/hello-flashlights/flashlights-checklist.png)
+![A speaker's checklist for one workshop. Under Your to-dos: check the session title and summary, confirm the scheduled slot, share a link to the workshop materials. Under What we're preparing for you: invitation sent and session scheduled, both ticked, then promo materials, schedule confirmation and a day-of reminder, each with a due date and who on the team is on it.](images/blog/introducing-flashlights/flashlights-checklist.png)
 
 ## What Flashlights is not
 
