@@ -12,7 +12,7 @@ Flashlights is a web app for running the people side of a small community event:
 
 For years, the summit and PyLadiesCon ran on Google Forms and spreadsheets, and many other community events likely still do. I know because I've run many of them myself. This post explains what Flashlights does, who it's for, and how you can use it for your own event.
 
-*This post describes Flashlights as of v0.5.1. Read the [changelog](/changelog/) for up to date information.*
+*This post describes Flashlights as of v0.5.1. Read the [changelog](/changelog/) for up-to-date information.*
 
 ## What Flashlights does today
 
@@ -44,7 +44,7 @@ Speakers can also subscribe to their own schedule in Apple Calendar, Google Cale
 
 ![The Subscribe in your calendar menu open on the schedule page, with buttons for Apple Calendar or Outlook (desktop), Google Calendar and Outlook.com, and a feed address to paste into any other calendar.](images/blog/hello-flashlights/flashlights-calendar.png)
 
-**A speaker is one person with one profile.** Speakers often submit more than one proposal. In Flashlights, they write their name, bio and photo once, and every proposal they submit links to that profile. If they update their bio, it's updated everywhere. Organizers see one person with all of their proposals, and speakers hand over their email address and personal details only once.
+**A speaker is one person with one profile.** Speakers often submit more than one proposal. In Flashlights, they fill in their name, bio and photo once, and every proposal they submit links to that profile. If they update their bio, it's updated everywhere. Organizers see one person with all of their proposals, and speakers hand over their email address and personal details only once.
 
 **Checklists that fit your event.** Being a speaker is more than showing up on the day. Sometimes organizers want to review their slides ahead of time. Sometimes organizers have promo assets for speakers to share. Each event's organizers have their own needs. And speakers expect things from us too: instructions on how to register, a registration code, their schedule, and details on how to present and what time to show up.
 
@@ -84,10 +84,10 @@ If you want to use it at this stage anyway, you're welcome to bring your own dep
 
 | What | What it's for |
 | --- | --- |
-| A server | Runs Flashlights itself, which ships as a Docker image. Heroku and compatible hosts such as Dokku, Azure Container Apps, Cabotage, or a plain server with Docker Compose all work. |
+| A server | Runs Flashlights itself, which ships as a Docker image. Heroku and compatible hosts (such as Dokku), Azure Container Apps, Cabotage, or a plain server with Docker Compose all work. |
 | PostgreSQL | The database. |
 | Redis | The queue for background work, such as sending emails and processing uploads. |
-| An S3-compatible storage bucket | Uploaded files, such as headshots and logos. DigitalOcean Spaces and AWS S3 both work. |
+| An S3-compatible storage bucket | Uploaded files, such as headshots and logos. Speaker files need a second, private bucket at the same provider. DigitalOcean Spaces and AWS S3 both work. |
 | An SMTP server | Every email Flashlights sends. Any provider works, such as Mailgun. |
 
 The [docs](https://docs.flashlights.app/latest/) have the detailed steps. Plan for an afternoon.
